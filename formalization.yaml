@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Nghttp2CodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for nghttp2/nghttp2 (v1.72.0)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `nghttp2/nghttp2` pinned
+    read-only at tag `v1.72.0` (`commit f3ba7e87e1c7fa901030199c88bb519ce8f56151`, 2026-12-21,
+    MIT License). Consumes seven pillars of verbatim vendored `ConstellationCore v2.0.0`
+    (`WireJson`, `ByteSec`, `Protocol`, `CertComb`, `PairwiseWitness`, `MemLayout`, `BugCert`;
+    `PIN_VERIFIED`, 0 duplicates) to formalize six already-patched nghttp2 security advisories
+    (`H01`-`H06`: CVE-2026-27135, CVE-2026-58055, CVE-2024-28182, CVE-2023-44487, CVE-2023-35945,
+    CVE-2020-11080) and two RFC 9113 regression mutants (`M01`-`M02`: flow-control window overflow
+    and odd client stream-ID monotonicity). Across 41 positive Pure-Init Lean modules under `lean/`
+    (`lake_dir = "lean"`, 40 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`,
+    131/131 Lake jobs), proves 73 audited project-owned public theorems (60 zero-axiom `[]`, 13
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`) plus 438 vendored canon public theorems
+    (511 public theorems total), restates 15 anonymous headline examples with 73 `#guard_msgs` axiom
+    pins (`60 []`, `13 [propext]`) in `lean/Challenge.lean`, refutes 8/8 lowercase failing negative
+    controls (`lean/neg/neg_01..08_*.lean`), verifies 160/160 Lean-emitted golden vectors
+    bit-for-bit against live `nghttp2/nghttp2@v1.72.0` compiled under WSL2 clang 18.1.3 ASan+UBSan
+    (`agreement_rate = 1.0`, `pearson_r = 1.0`, 0 sanitizer errors, 7 `pure_public_api` + 1
+    `linked_llhttp_extracted_nghttpx_guard`, 0 `.c` TU includes, `zero_day_embargo_triggered = false`),
+    catches 8/8 CVE/mutant reversions in isolated `TemporaryDirectory()` runs
+    (`live_repo_unchanged = true`), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of
+    0.6090% (34 / 5,583 project-owned LOC excluding 5,726 LOC vendored canon; 11,309 full-repo LOC,
+    full-repo ratio 0.3006%). Independently replayed across 5/5 Lean 4 kernels (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.NI"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68M12"
+    - "68N15"
+
+sources:
+  - title: "nghttp2/nghttp2: HTTP/2 C Library and tools (tag v1.72.0, commit f3ba7e87e1c7fa901030199c88bb519ce8f56151)"
+    authors:
+      - "Tatsuhiro Tsujikawa"
+    id: "https://github.com/nghttp2/nghttp2/tree/f3ba7e87e1c7fa901030199c88bb519ce8f56151"
+    type: "software"
+    location: "lib/nghttp2_*.c, lib/sfparse.c, lib/includes/nghttp2/nghttp2.h, src/shrpx_https_upstream.cc, src/shrpx_downstream.cc, src/shrpx_http_downstream_connection.cc, third-party/llhttp/src/{api,http,llhttp}.c"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream tag v1.72.0 (39 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 8 cases H01-H06 + M01-M02 achieve 160/160 live clang 18.1.3 ASan+UBSan parity (0 .c TU includes) with CLEAR_PUBLIC_PATCHED_UPSTREAM and auto_embargo_latched = false."
+  - title: "ConstellationCore v2.0.0: Pure-Init Lean 4.37.0 Shared Proof Canon (WireJson, ByteSec, Protocol, CertComb, PairwiseWitness, MemLayout, BugCert)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25642332"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon v2.0.0 (318,445 B, 7,131 raw lines / 5,726 stripped code LOC, 438 public canon theorems, SHA-256 70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25642332"
+    relationship: "builds-on"
+    note: >-
+      Consumes seven pillars of ConstellationCore v2.0.0 (WireJson, ByteSec, Protocol, CertComb,
+      PairwiseWitness, MemLayout, BugCert) verbatim with 0 duplicate helpers.
+  - id: "https://doi.org/10.5281/zenodo.25638132"
+    relationship: "other"
+    note: >-
+      HTTP/1.1 & HTTP/2 Rust leg (HyperCodeCert) of the HTTP/1.1 + HTTP/2 + HTTP/3 transport
+      verification triad in the @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25638771"
+    relationship: "other"
+    note: >-
+      HTTP/3 QUIC leg (QuicheCodeCert) of the HTTP/1.1 + HTTP/2 + HTTP/3 transport verification
+      triad in the @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25552916"
+    relationship: "other"
+    note: >-
+      Companion C11 ASan+UBSan HTTP transport verification campaign (CurlCodeCert).
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 lowercase failing negative controls (`lean/neg/neg_*.lean`), executable Lean-to-C11
+        golden-vector parity (160 vectors under WSL2 clang 18.1.3 ASan+UBSan, 0 `.c` TU includes),
+        8/8 `BugInjection/` machine-checked disproofs, isolated TempDir C11 CVE-reintroduction
+        runner (`harness/`, `patches/`, `scripts/run_cve_reintro.py`, `scripts/trust_audit.py`),
+        and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + WSL2 clang 18.1.3 C11 ASan/UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh) (Antigravity); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, C11
+    ASan+UBSan parity checks, isolated CVE-reintroduction runs, and 5-kernel replays (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by the nghttp2 authors, IETF, Google LLC, Google DeepMind,
+    Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 41 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 40
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 131/131 Lake jobs,
+    0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`),
+    8 surgical CVE/mutant-reintroduction unified diffs (`patches/H01..H06.diff`,
+    `patches/M01..M02.diff`), and two clang 18.1.3 ASan+UBSan C11 harnesses
+    (`harness/c11_nghttp2_parity.c`, `harness/c11_llhttp_h02.c`). `lean/VerifyAxioms.lean` audits
+    all 73 project-owned public theorems (60 zero-axiom `[]`, 13 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`; plus 438 vendored canon = 511 public theorems total). `lean/Challenge.lean`
+    restates 15 anonymous headline examples and axiom-pins all 73 theorems (60 zero-axiom `[]`,
+    13 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict --no-write"
+  main_results:
+    - declaration: "Nghttp2CodeCert.Proofs.master_nghttp2_v172_security_safe"
+      file: "lean/Nghttp2CodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.BugInjection.all_eight_bugs_disproved"
+      file: "lean/Nghttp2CodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h01_eval_frame_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/SessionTerminationProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h01_term_sys_all_reachable_safe"
+      file: "lean/Nghttp2CodeCert/Proofs/SessionTerminationProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h02_eval_upgrade_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/SessionTerminationProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h03_step_cont_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/FrameDoSBudgetsProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h04_step_rst_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/FrameDoSBudgetsProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h05_teardown_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/StreamConservationProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.h06_eval_settings_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/FrameDoSBudgetsProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.m01_window_update_clean_sound"
+      file: "lean/Nghttp2CodeCert/Proofs/FlowControlAndIdsProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.m02_two_accepted_client_streams_step_two"
+      file: "lean/Nghttp2CodeCert/Proofs/FlowControlAndIdsProofs.lean"
+      sorry_count: 0
+    - declaration: "Nghttp2CodeCert.Proofs.p5_dual_tcb_ex_vendor_dominates_inclusive"
+      file: "lean/Nghttp2CodeCert/Proofs/Compositional.lean"
+      sorry_count: 0

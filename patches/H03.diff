@@ -1,0 +1,13 @@
+--- a/lib/nghttp2_session.c
++++ b/lib/nghttp2_session.c
+@@ -7011,9 +7011,7 @@
+         return (nghttp2_ssize)inlen;
+       }
+ 
+-      if (++session->num_continuations > session->max_continuations) {
+-        return NGHTTP2_ERR_TOO_MANY_CONTINUATIONS;
+-      }
++      ++session->num_continuations;
+ 
+       if (cont_hd.length > session->local_settings.max_frame_size) {
+         DEBUGF("recv: length is too large %zu > %u\n", cont_hd.length,

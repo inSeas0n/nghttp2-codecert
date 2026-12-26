@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "upstream_repo": "https://github.com/nghttp2/nghttp2",
+  "tag": "v1.72.0",
+  "commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+  "release_date": "2026-12-21",
+  "license": "MIT",
+  "clone_path": "third_party/nghttp2",
+  "read_only": true,
+  "file_count": 39,
+  "files": {
+    "lib/includes/nghttp2/nghttp2.h": {
+      "sha256_lf": "b32012a82b8987a531191e42dc526967d09c56353345728e1c0f80a4e4f60ddc",
+      "bytes_lf": 245585
+    },
+    "lib/includes/nghttp2/nghttp2ver.h.in": {
+      "sha256_lf": "7f92a07886777c4f6c6f0b2f48e5e3347ee1057fd7b7313b232b5e7ea409b350",
+      "bytes_lf": 1629
+    },
+    "lib/nghttp2_alpn.c": {
+      "sha256_lf": "875c6604b81aeb37efd7dac7206b918881a7b55be123c0fcd933fc6fecb1aa27",
+      "bytes_lf": 2713
+    },
+    "lib/nghttp2_buf.c": {
+      "sha256_lf": "a6bfa29e0bbb5717a81abe8b4321de44e665c958e1afb593de61e455ef019bd8",
+      "bytes_lf": 11612
+    },
+    "lib/nghttp2_callbacks.c": {
+      "sha256_lf": "87b099afc849b06cf1d20a83b4aeabea7bb3f7287bde7e57d11e76ce5bf1b705",
+      "bytes_lf": 7642
+    },
+    "lib/nghttp2_debug.c": {
+      "sha256_lf": "98a5882c1752ae59ef8a1a80ea776acd7afd586bab5eff6b5264046f0555bfc7",
+      "bytes_lf": 2089
+    },
+    "lib/nghttp2_extpri.c": {
+      "sha256_lf": "783ea966c4c8b4d747dd675ac55afb0b315d986b4d6f3181e7441009b29fc457",
+      "bytes_lf": 3802
+    },
+    "lib/nghttp2_frame.c": {
+      "sha256_lf": "db452b660b3ecffd706a324c8be70c421f98a41e0aa81b8b0749e10e2193bc5f",
+      "bytes_lf": 34697
+    },
+    "lib/nghttp2_frame.h": {
+      "sha256_lf": "eae0ac47df61dbf9904e4d8977bd540c9639fed5e6391e69fef4bf2aa2f1ab1c",
+      "bytes_lf": 23926
+    },
+    "lib/nghttp2_hd.c": {
+      "sha256_lf": "5421e6a4aecba2eb473c8fadb8cb5bea79e585b2bada2b12cf481661a05ba874",
+      "bytes_lf": 67033
+    },
+    "lib/nghttp2_hd_huffman.c": {
+      "sha256_lf": "9afe56573f6a3d00e22a0919a326653aa54bb86796b8b7a8c7f5c0dbf4812006",
+      "bytes_lf": 4089
+    },
+    "lib/nghttp2_hd_huffman_data.c": {
+      "sha256_lf": "bd1ef59b1b66e5501f9f8019716376bcd64d2dca4b0cf9356dddffbf71ddd1d3",
+      "bytes_lf": 110331
+    },
+    "lib/nghttp2_helper.c": {
+      "sha256_lf": "4feb1935ff0aeba527698836479079fad013f371bcb9b4d20879c4e82e8b4873",
+      "bytes_lf": 26053
+    },
+    "lib/nghttp2_http.c": {
+      "sha256_lf": "e7b45794cb946f148a4b24636a1a9722856b7afc400b532fd81eb7bac38ccfe5",
+      "bytes_lf": 22797
+    },
+    "lib/nghttp2_map.c": {
+      "sha256_lf": "09e576325cfc599feb9ddbac8f4d61ead4fba496fe99d090ab131c780045406d",
+      "bytes_lf": 8644
+    },
+    "lib/nghttp2_mem.c": {
+      "sha256_lf": "f6edb639cb79476b9fe91a27b9492bf2c045894fe4a195b9d579e43edaf4bfc8",
+      "bytes_lf": 2456
+    },
+    "lib/nghttp2_option.c": {
+      "sha256_lf": "0a944f7534fed3f25051813766bc317b8ff2103283a384459d9d9db946b50ba2",
+      "bytes_lf": 6314
+    },
+    "lib/nghttp2_option.h": {
+      "sha256_lf": "ad9136035b8cfc3fb3e518e84f02be7b088f770ac549064cb451da0827b3a875",
+      "bytes_lf": 5300
+    },
+    "lib/nghttp2_outbound_item.c": {
+      "sha256_lf": "d6be1366eba65e0ac49fbb9c46b08e7d1ee792922f18c7743f1d51fa952bf4f2",
+      "bytes_lf": 4934
+    },
+    "lib/nghttp2_pq.c": {
+      "sha256_lf": "5ae190149f28d7ab5117ec8757513bfeaa19257636af6f20dd3299cc80f739a6",
+      "bytes_lf": 3895
+    },
+    "lib/nghttp2_priority_spec.c": {
+      "sha256_lf": "db2d816caf0a320fdc756ccfbc73527b3caed65d28afbb91e51501a53f448ba1",
+      "bytes_lf": 2141
+    },
+    "lib/nghttp2_queue.c": {
+      "sha256_lf": "5eddfd1f024a8f01465df4346b1c0a4c70fa72e4d71d6df0385c67a7ba533133",
+      "bytes_lf": 2465
+    },
+    "lib/nghttp2_ratelim.c": {
+      "sha256_lf": "0cb30530f7e38dea7a35c9e093d507246b5f02e68c9ebe9ed5ffc7237ed13372",
+      "bytes_lf": 2024
+    },
+    "lib/nghttp2_ratelim.h": {
+      "sha256_lf": "04c6eb5ae78e3cd1e4a303594c56dd0f22d2ebc9194bbccf9d2b1ad1cccea593",
+      "bytes_lf": 2224
+    },
+    "lib/nghttp2_rcbuf.c": {
+      "sha256_lf": "f1f189538dbaa4f7184d65b488cc1b61d6fceed120786c717ae4688049d8bdb0",
+      "bytes_lf": 2768
+    },
+    "lib/nghttp2_session.c": {
+      "sha256_lf": "1374afcef367b1e4065285a0fb24484b8401ff4846f841ca3e41f10595d1dd99",
+      "bytes_lf": 262216
+    },
+    "lib/nghttp2_session.h": {
+      "sha256_lf": "3b84bb53850bda42301741738cbcb9b25b86a0d7a50cc7fdfb347445586a6710",
+      "bytes_lf": 33649
+    },
+    "lib/nghttp2_stream.c": {
+      "sha256_lf": "40ed736c6cd1a48da87b38b2d0c030e3e2a1f9afccd566223055549615717b89",
+      "bytes_lf": 6733
+    },
+    "lib/nghttp2_submit.c": {
+      "sha256_lf": "0bbb976550bd7b184831ec43639215316c73cdf2ae4180192909cf04ca22d2f1",
+      "bytes_lf": 26134
+    },
+    "lib/nghttp2_time.c": {
+      "sha256_lf": "7595be47aff65e88857896a602b5275d724698bb2b95aebf8d416e7c0b75d846",
+      "bytes_lf": 2402
+    },
+    "lib/nghttp2_version.c": {
+      "sha256_lf": "9e8c1dfcaba27564cb00572756bbf7442be1eaff76b01e96e38b4ec8ebaea5c5",
+      "bytes_lf": 1557
+    },
+    "lib/sfparse.c": {
+      "sha256_lf": "90c8f4627a0cf41d421bf2b186d9c9061f5087b23c8015021853788fc529d4c7",
+      "bytes_lf": 35711
+    },
+    "src/shrpx_downstream.cc": {
+      "sha256_lf": "c49399aeb09172f47217fb5215d6ad09439ed8fcf6e5d0d7730850217192215d",
+      "bytes_lf": 38531
+    },
+    "src/shrpx_http_downstream_connection.cc": {
+      "sha256_lf": "85b91fbba5730f31ce326cb8640250274e74bcec700c26d7a7b7bbf29e41d319",
+      "bytes_lf": 48502
+    },
+    "src/shrpx_https_upstream.cc": {
+      "sha256_lf": "b576d01ca6fc57fc2cf96300f68eb80f4ff623efad2614a69fcadcc00fb0c153",
+      "bytes_lf": 48849
+    },
+    "third-party/llhttp/include/llhttp.h": {
+      "sha256_lf": "47ecc66bbd19aa6a50c16d4e3a1b3ece50a687a4bbc08defd719056a5e5f6d1a",
+      "bytes_lf": 31638
+    },
+    "third-party/llhttp/src/api.c": {
+      "sha256_lf": "5991f488c37fd8ac14a6601ec66cf314894c3ab17136bf1b4a334fd56ad8996c",
+      "bytes_lf": 15185
+    },
+    "third-party/llhttp/src/http.c": {
+      "sha256_lf": "a1f2b23168f8e9b5bfa464c89027d3ca259fc649ae3d7e72bfff997d1aeb5d72",
+      "bytes_lf": 5209
+    },
+    "third-party/llhttp/src/llhttp.c": {
+      "sha256_lf": "a40d8546ea80981acab811bade686fbeaf2d595ffce158de81f965ddd189f36b",
+      "bytes_lf": 327383
+    }
+  }
+}

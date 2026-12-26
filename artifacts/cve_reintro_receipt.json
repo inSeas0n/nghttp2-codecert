@@ -1,0 +1,136 @@
+{
+  "schema_version": "nghttp2-cve-reintro-receipt-v1",
+  "repo_root": "nghttp2-codecert",
+  "target": "nghttp2/nghttp2 v1.72.0",
+  "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "silent_pass_mirages": 0,
+  "compile_errors": 0,
+  "live_repo_unchanged": true,
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2026-27135",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/H01.diff",
+      "patch_sha256": "a6d2d3a915c39c272ba35c4b205ba18f4a2562cfae0de2da8ed680ae71b8bea8",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H01_POST_TERM_ASSERT_CRASH"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2026-58055",
+      "target_files": [
+        "src/shrpx_https_upstream.cc"
+      ],
+      "patch": "patches/H02.diff",
+      "patch_sha256": "86401f6f36e12fc1209c8716e2ee0b072a570c4eb2f629cf96a9f8fe6546f23a",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H02_UPGRADE_CL_SMUGGLING"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2024-28182",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/H03.diff",
+      "patch_sha256": "5b8c9dd2e7c018ce1e3f9ffa3a79e5758d00c43d0e94c084e09d862dafae03a8",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H03_UNBOUNDED_CONTINUATIONS"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2023-44487",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/H04.diff",
+      "patch_sha256": "dd9ddb63e355e78fafd727dc7f6b4e6612a4b6cb68b18419474cf68480690973",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H04_RAPID_RESET_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2023-35945",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/H05.diff",
+      "patch_sha256": "4d1b4059e6e71e0a5c12dc086cec9325a8e18ec8a0a046483fc273bb684a7ba5",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H05_GOAWAY_STREAM_LEAK"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2020-11080",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/H06.diff",
+      "patch_sha256": "8f635c4f1a82ba57a1f9d33f97f5071fdad94ca164410e76d3dd2457c426d902",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H06_SETTINGS_FLOOD_OVERFLOW"
+      ]
+    },
+    {
+      "case_id": "M01",
+      "advisory_id": "MUTANT-NG2-M01",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/M01.diff",
+      "patch_sha256": "62ca943f9f0ced1524a0eb648859f7fc9d71cad48bd033771ad0f7447a7c5aa5",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M01_WINDOW_OVERFLOW_BYPASS"
+      ]
+    },
+    {
+      "case_id": "M02",
+      "advisory_id": "MUTANT-NG2-M02",
+      "target_files": [
+        "lib/nghttp2_session.c"
+      ],
+      "patch": "patches/M02.diff",
+      "patch_sha256": "4f605aa87d17c6c4120e8b170675034292c85e754bd91327bdb1ac8bfb945809",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M02_STREAM_ID_MONOTONICITY"
+      ]
+    }
+  ]
+}

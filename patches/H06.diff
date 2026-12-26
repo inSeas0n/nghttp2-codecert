@@ -1,0 +1,19 @@
+--- a/lib/nghttp2_session.c
++++ b/lib/nghttp2_session.c
+@@ -6112,16 +6112,6 @@
+           iframe->max_niv =
+             iframe->frame.hd.length / NGHTTP2_FRAME_SETTINGS_ENTRY_LENGTH + 1;
+ 
+-          if (iframe->max_niv - 1 > session->max_settings) {
+-            rv = nghttp2_session_terminate_session_with_reason(
+-              session, NGHTTP2_ENHANCE_YOUR_CALM,
+-              "SETTINGS: too many setting entries");
+-            if (nghttp2_is_fatal(rv)) {
+-              return rv;
+-            }
+-            return (nghttp2_ssize)inlen;
+-          }
+-
+           iframe->iv = nghttp2_mem_malloc(mem, sizeof(nghttp2_settings_entry) *
+                                                  iframe->max_niv);
+ 

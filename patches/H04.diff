@@ -1,0 +1,11 @@
+--- a/lib/nghttp2_session.c
++++ b/lib/nghttp2_session.c
+@@ -4305,7 +4305,7 @@
+     return 0;
+   }
+ 
+-  return nghttp2_session_terminate_session(session, NGHTTP2_INTERNAL_ERROR);
++  return 0;
+ }
+ 
+ int nghttp2_session_on_rst_stream_received(nghttp2_session *session,

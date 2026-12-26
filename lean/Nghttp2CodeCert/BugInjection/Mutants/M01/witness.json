@@ -1,0 +1,16 @@
+{
+  "bug_id": "M01",
+  "category": "Mutants",
+  "advisory_id": "MUTANT-NG2-M01",
+  "companion_advisory": null,
+  "upstream_repo": "https://github.com/nghttp2/nghttp2",
+  "upstream_tag": "v1.72.0",
+  "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+  "target_files": [
+    "lib/nghttp2_session.c"
+  ],
+  "patch": "patches/M01.diff",
+  "patch_sha256": "62ca943f9f0ced1524a0eb648859f7fc9d71cad48bd033771ad0f7447a7c5aa5",
+  "lean_disproof_theorem": "Nghttp2CodeCert.BugInjection.Mutants.M01.buggy_not_safe",
+  "witness_token": "WITNESS_M01_WINDOW_OVERFLOW_BYPASS"
+}

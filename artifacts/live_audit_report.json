@@ -1,0 +1,81 @@
+{
+  "schema_version": "nghttp2-live-audit-v1",
+  "upstream_repo": "https://github.com/nghttp2/nghttp2",
+  "upstream_tag": "v1.72.0",
+  "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+  "ok": true,
+  "ghsa_patched_verified": true,
+  "checks_passed": 10,
+  "checks_total": 10,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "zero_day_embargo_triggered": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "verified_file_digests": {
+    "lib/nghttp2_session.c": "1374afcef367b1e4065285a0fb24484b8401ff4846f841ca3e41f10595d1dd99",
+    "lib/nghttp2_http.c": "e7b45794cb946f148a4b24636a1a9722856b7afc400b532fd81eb7bac38ccfe5",
+    "src/shrpx_https_upstream.cc": "b576d01ca6fc57fc2cf96300f68eb80f4ff623efad2614a69fcadcc00fb0c153"
+  },
+  "checks": [
+    {
+      "id": "W6-H01-CVE-2026-27135",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "Post-terminate_session NGHTTP2_IB_IGN_ALL guards present after PRIORITY_UPDATE, extension, and ALTSVC callbacks."
+    },
+    {
+      "id": "W6-H02-CVE-2026-58055",
+      "file": "src/shrpx_https_upstream.cc",
+      "passed": true,
+      "detail": "nghttpx HTTP/1.1 Upgrade + Content-Length/Transfer-Encoding and Upgrade body rejection guards present."
+    },
+    {
+      "id": "W6-H02B-HTTP2-UPGRADE-BAN",
+      "file": "lib/nghttp2_http.c",
+      "passed": true,
+      "detail": "libnghttp2 HTTP/2 header validator unconditionally rejects RFC 9113 s8.2.2 Upgrade header."
+    },
+    {
+      "id": "W6-H03-CVE-2024-28182",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "CONTINUATION frame counter enforced per frame header across both active and ignored/reset header blocks."
+    },
+    {
+      "id": "W6-H04-CVE-2023-44487",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "Rapid Reset token-bucket rate limiter terminates server sessions with GOAWAY on burst exhaustion."
+    },
+    {
+      "id": "W6-H05-CVE-2023-35945",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "Outbound HEADERS/PUSH_PROMISE item freed unconditionally before propagating fatal on_stream_close_callback error."
+    },
+    {
+      "id": "W6-H06-CVE-2020-11080",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "SETTINGS entry count strictly capped by session->max_settings with ENHANCE_YOUR_CALM termination."
+    },
+    {
+      "id": "W6-M01-RFC9113-WINDOW",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "Overflow-free subtraction check enforces RFC 9113 s6.9.1 [0, 2^31 - 1] connection window bound."
+    },
+    {
+      "id": "W6-M02-RFC9113-STREAM-ID",
+      "file": "lib/nghttp2_session.c",
+      "passed": true,
+      "detail": "session_is_new_peer_stream_id enforces odd client parity and strict monotonicity per RFC 9113 s5.1.1."
+    },
+    {
+      "id": "W6-LIVE-C11-PARITY-160",
+      "file": "artifacts/c11_parity_receipt.json",
+      "passed": true,
+      "detail": "160/160 live WSL2 clang-18 C11 ASan+UBSan golden vectors pass with r=1.0 and 0 sanitizer errors."
+    }
+  ]
+}

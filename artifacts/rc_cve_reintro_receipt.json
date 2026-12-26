@@ -1,0 +1,147 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "nghttp2-codecert",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.474,
+      "matched_tokens": [
+        "WITNESS_H01_POST_TERM_ASSERT_CRASH"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H01_POST_TERM_ASSERT_CRASH']",
+      "stdout_tail": "",
+      "stderr_tail": "c11_nghttp2_parity: <TEMPDIR>/third_party/nghttp2/lib/nghttp2_session.c:6899: nghttp2_ssize session_mem_recv(nghttp2_session *, const uint8_t *, size_t): Assertion `iframe->state == NGHTTP2_IB_IGN_ALL' failed.\nWITNESS_H01_POST_TERM_ASSERT_CRASH crashed=1 sig=6 malformed_acc=0 post_term_benign_accepted=1"
+    },
+    {
+      "case_id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 0.979,
+      "matched_tokens": [
+        "WITNESS_H02_UPGRADE_CL_SMUGGLING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H02_UPGRADE_CL_SMUGGLING']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_H02_UPGRADE_CL_SMUGGLING cl_ok=1 cl_desync=1 te_ok=1 te_desync=1"
+    },
+    {
+      "case_id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.056,
+      "matched_tokens": [
+        "WITNESS_H03_UNBOUNDED_CONTINUATIONS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H03_UNBOUNDED_CONTINUATIONS']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_H03_UNBOUNDED_CONTINUATIONS normal=1 tm_normal=0 reset=1 tm_reset=0"
+    },
+    {
+      "case_id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.046,
+      "matched_tokens": [
+        "WITNESS_H04_RAPID_RESET_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H04_RAPID_RESET_BYPASS']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_H04_RAPID_RESET_BYPASS acc=1 goaway=0"
+    },
+    {
+      "case_id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.185,
+      "matched_tokens": [
+        "WITNESS_H05_GOAWAY_STREAM_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H05_GOAWAY_STREAM_LEAK']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_H05_GOAWAY_STREAM_LEAK ok=0 leaked_allocs=2"
+    },
+    {
+      "case_id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 4.642,
+      "matched_tokens": [
+        "WITNESS_H06_SETTINGS_FLOOD_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H06_SETTINGS_FLOOD_OVERFLOW']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_H06_SETTINGS_FLOOD_OVERFLOW accepted_2048_entries=1 eyc=0"
+    },
+    {
+      "case_id": "M01",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.041,
+      "matched_tokens": [
+        "WITNESS_M01_WINDOW_OVERFLOW_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M01_WINDOW_OVERFLOW_BYPASS']",
+      "stdout_tail": "",
+      "stderr_tail": "b902da2741ed)\n    #11 0x6466147b8374 in _start (/tmp/tmp.Fx8YtQmocA/c11_nghttp2_parity+0x93374) (BuildId: cd781569653211308ae6c6395bd85772c01e9051)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior <TEMPDIR>/third_party/nghttp2/lib/nghttp2_session.c:4977:31 \nWITNESS_M01_WINDOW_OVERFLOW_BYPASS ubsan=1 acc=0 win_next=-1"
+    },
+    {
+      "case_id": "M02",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.137,
+      "matched_tokens": [
+        "WITNESS_M02_STREAM_ID_MONOTONICITY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M02_STREAM_ID_MONOTONICITY']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_M02_STREAM_ID_MONOTONICITY accepted_replayed_sid3=1 last_sid=3"
+    }
+  ],
+  "generated_utc": "2026-12-26T03:43:02Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

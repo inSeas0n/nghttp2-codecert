@@ -1,0 +1,260 @@
+{
+  "schema_version": "anti-goodhart-dual-tcb-v1",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "ok": true,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 34,
+    "stratum1_transitive_closure_loc": 34,
+    "stratum2_tier2_models_loc": 427,
+    "stratum3_disjoint_proofs_loc": 1808,
+    "stratum4_safe_host_code_loc": 3314,
+    "project_owned_total_loc": 5583,
+    "tier1_pct_project_owned": 0.609,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "stratum5_vendored_canon_loc": 5726,
+    "five_strata_total_loc": 11309,
+    "tier1_pct_five_strata": 0.3006
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "c_dangerous_calls_found": {},
+    "python_forbidden_calls_found": {}
+  },
+  "files_by_stratum": {
+    "stratum1_tier1_security_spec": 1,
+    "stratum2_tier2_models": 4,
+    "stratum3_disjoint_proofs": 35,
+    "stratum4_safe_host_code": 9,
+    "stratum5_vendored_canon": 1
+  },
+  "strata": {
+    "stratum1_tier1_security_spec": [
+      {
+        "path": "lean/Nghttp2CodeCert/Spec/SecuritySpec.lean",
+        "loc": 34
+      }
+    ],
+    "stratum2_tier2_models": [
+      {
+        "path": "lean/Nghttp2CodeCert/Spec/FlowControlAndIds.lean",
+        "loc": 81
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Spec/FrameDoSBudgets.lean",
+        "loc": 118
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Spec/SessionTermination.lean",
+        "loc": 149
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Spec/StreamConservation.lean",
+        "loc": 79
+      }
+    ],
+    "stratum3_disjoint_proofs": [
+      {
+        "path": "lean/Challenge.lean",
+        "loc": 214
+      },
+      {
+        "path": "lean/EmitGoldenVectors.lean",
+        "loc": 318
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/All.lean",
+        "loc": 57
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H01/Disproof.lean",
+        "loc": 26
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H01/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H01/Witness.lean",
+        "loc": 30
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H02/Disproof.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H02/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H02/Witness.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H03/Disproof.lean",
+        "loc": 22
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H03/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H03/Witness.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H04/Disproof.lean",
+        "loc": 22
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H04/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H04/Witness.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H05/Disproof.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H05/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H05/Witness.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H06/Disproof.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H06/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Historical/H06/Witness.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Mutants/M01/Disproof.lean",
+        "loc": 22
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Mutants/M01/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Mutants/M01/Witness.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Mutants/M02/Disproof.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Mutants/M02/NonVacuity.lean",
+        "loc": 21
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Mutants/M02/Witness.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/BugInjection/Types.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Proofs/Compositional.lean",
+        "loc": 117
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Proofs/FlowControlAndIdsProofs.lean",
+        "loc": 113
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Proofs/FrameDoSBudgetsProofs.lean",
+        "loc": 145
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Proofs/SessionTerminationProofs.lean",
+        "loc": 137
+      },
+      {
+        "path": "lean/Nghttp2CodeCert/Proofs/StreamConservationProofs.lean",
+        "loc": 79
+      },
+      {
+        "path": "lean/Nghttp2CodeCert.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/VerifyAxioms.lean",
+        "loc": 147
+      }
+    ],
+    "stratum4_safe_host_code": [
+      {
+        "path": "harness/c11_llhttp_h02.c",
+        "loc": 176
+      },
+      {
+        "path": "harness/c11_nghttp2_parity.c",
+        "loc": 771
+      },
+      {
+        "path": "harness/c11_parity_runner.py",
+        "loc": 635
+      },
+      {
+        "path": "scripts/audit_live_nghttp2.py",
+        "loc": 154
+      },
+      {
+        "path": "scripts/export_artifacts.py",
+        "loc": 217
+      },
+      {
+        "path": "scripts/run_cve_reintro.py",
+        "loc": 207
+      },
+      {
+        "path": "scripts/trust_audit.py",
+        "loc": 442
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "loc": 463
+      },
+      {
+        "path": "tests/test_nghttp2_codecert.py",
+        "loc": 249
+      }
+    ],
+    "stratum5_vendored_canon": [
+      {
+        "path": "lean/Vendor/ConstellationCoreSingle.lean",
+        "loc": 5726
+      }
+    ]
+  },
+  "self_test": {
+    "ok": true,
+    "total_checks": 8,
+    "passed_checks": 8,
+    "checks": {
+      "anti_goodhart_vendor_excluded": true,
+      "reject_c_comment_string_literal_mask": true,
+      "reject_lean_sorry_after_quote_char_literal": true,
+      "reject_lean_hole_after_primed_ident": true,
+      "reject_lean_hole_after_string_literal": true,
+      "reject_python_eval_after_string_literal": true,
+      "reject_silent_pass_mirage": true,
+      "reject_corrupt_patch_apply": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "bug_id": "H04",
+  "category": "Historical",
+  "advisory_id": "CVE-2023-44487",
+  "companion_advisory": null,
+  "upstream_repo": "https://github.com/nghttp2/nghttp2",
+  "upstream_tag": "v1.72.0",
+  "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+  "target_files": [
+    "lib/nghttp2_session.c"
+  ],
+  "patch": "patches/H04.diff",
+  "patch_sha256": "dd9ddb63e355e78fafd727dc7f6b4e6612a4b6cb68b18419474cf68480690973",
+  "lean_disproof_theorem": "Nghttp2CodeCert.BugInjection.Historical.H04.buggy_not_safe",
+  "witness_token": "WITNESS_H04_RAPID_RESET_BYPASS"
+}

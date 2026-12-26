@@ -1,0 +1,88 @@
+{
+  "schema_version": "codecert-harbor-seeds-v1.3",
+  "repo": "nghttp2-codecert",
+  "holdout_isolated": true,
+  "upstream_repo": "https://github.com/nghttp2/nghttp2",
+  "upstream_tag": "v1.72.0",
+  "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+  "seed_count": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-c-r1-hpack-table-resize",
+      "title": "HPACK dynamic table resize cap and header-list inflation bounds",
+      "language": "c",
+      "domain": "http2-c11-transport",
+      "upstream_repo": "https://github.com/nghttp2/nghttp2",
+      "upstream_tag": "v1.72.0",
+      "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "target_files": [
+        "lib/nghttp2_hd.c"
+      ],
+      "target_symbols": [
+        "nghttp2_hd_inflate_hd2",
+        "nghttp2_hd_inflate_change_table_size"
+      ],
+      "security_property": "Dynamic HPACK table size never exceeds max_deflate_dynamic_table_size across resize instructions."
+    },
+    {
+      "seed_id": "seed-c-r2-frame-hd-unpack-bounds",
+      "title": "RFC 9113 9-byte frame header and SETTINGS/WINDOW_UPDATE payload unpacking",
+      "language": "c",
+      "domain": "http2-c11-transport",
+      "upstream_repo": "https://github.com/nghttp2/nghttp2",
+      "upstream_tag": "v1.72.0",
+      "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "target_files": [
+        "lib/nghttp2_frame.c"
+      ],
+      "target_symbols": [
+        "nghttp2_frame_unpack_frame_hd",
+        "nghttp2_frame_unpack_settings_payload",
+        "nghttp2_frame_unpack_window_update_payload"
+      ],
+      "security_property": "Frame header unpacking clears the reserved 32nd bit of stream_id and validates exact payload bounds."
+    },
+    {
+      "seed_id": "seed-c-r3-http-header-content-length",
+      "title": "RFC 9113 s8.1.2 HTTP/2 pseudo-header and Content-Length accounting",
+      "language": "c",
+      "domain": "http2-c11-transport",
+      "upstream_repo": "https://github.com/nghttp2/nghttp2",
+      "upstream_tag": "v1.72.0",
+      "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "target_files": [
+        "lib/nghttp2_http.c"
+      ],
+      "target_symbols": [
+        "nghttp2_http_on_header",
+        "nghttp2_http_on_data_chunk"
+      ],
+      "security_property": "Received DATA byte totals never exceed declared Content-Length and connection-specific headers are rejected."
+    },
+    {
+      "seed_id": "seed-c-r4-stream-initial-window-shift",
+      "title": "Per-stream SETTINGS_INITIAL_WINDOW_SIZE delta overflow prevention",
+      "language": "c",
+      "domain": "http2-c11-transport",
+      "upstream_repo": "https://github.com/nghttp2/nghttp2",
+      "upstream_tag": "v1.72.0",
+      "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+      "ghsa_id": null,
+      "companion_commit": null,
+      "target_files": [
+        "lib/nghttp2_stream.c"
+      ],
+      "target_symbols": [
+        "nghttp2_stream_update_remote_initial_window_size",
+        "nghttp2_stream_update_local_initial_window_size"
+      ],
+      "security_property": "Adjusting initial_window_size across active streams rejects any delta causing window > 2^31 - 1."
+    }
+  ]
+}

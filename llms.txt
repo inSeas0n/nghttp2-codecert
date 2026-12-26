@@ -1,0 +1,18 @@
+# Nghttp2CodeCert — Pure-Init Lean 4.37.0 & C11 ASan/UBSan Verification of nghttp2/nghttp2 (v1.72.0)
+> Real-code formal verification and 8/8 BugInjection campaign (6 historical CVEs H01-H06 + 2 RFC 9113 mutants M01-M02) targeting nghttp2/nghttp2@v1.72.0 (f3ba7e87e1c7fa901030199c88bb519ce8f56151, 2026-12-21, MIT License), consuming 7 pillars of verbatim ConstellationCore v2.0.0.
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent personal research; unaffiliated.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 41 positive modules (40 project + 1 vendored `ConstellationCoreSingle.lean` v2.0.0, 131/131 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 73 audited project public theorems (60 `[]`, 13 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 438 canon = 511 public total
+- Palomar `lean/Challenge.lean`: 15 `example`s, 73 `#guard_msgs` pins (60 `[]`, 13 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live WSL2 clang 18.1.3 ASan+UBSan parity (`libnghttp2` + `llhttp`/extracted `nghttpx` guard): 160/160 vectors (80/80 accept/reject, `r = 1.0`, 0 sanitizer errors, 7 `pure_public_api` + 1 `linked_llhttp_extracted_nghttpx_guard` + 0 `.c` TU includes, `CLEAR_PUBLIC_PATCHED_UPSTREAM`)
+- `BugInjection/` & TempDir CVE-reintro: 8/8 disproved (`0 sorry`, all `[]`) & 8/8 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`)
+- Anti-Goodhart Dual TCB (50 files): Tier-1 34 LOC (`0.6090% <= 5.00%` of 5,583 project LOC) + Tier-2 427 + Proofs 1,808 + Host 3,314 = 5,583; + 5,726 vendor excluded = 11,309 full (`0.3006%`)
+- Controls & exports: 8/8 lowercase `lean/neg/neg_*.lean` fail (`rc = 1`); 8/8 `trust_audit` self-tests; 39 pinned upstream files; 8 HF rows + 4 disjoint Harbor seeds (`0` overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/Nghttp2CodeCert/Spec/SecuritySpec.lean`: Palomar pins (15 examples, 73 pins) & 34-LOC Tier-1 spec (`H01`-`H06`, `M01`-`M02`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Full verification report, per-module axiom split, Dual-TCB & boundary disclosure
+- `harness/c11_nghttp2_parity.c`, `harness/c11_llhttp_h02.c`, `harness/c11_parity_runner.py`: Live C11 ASan+UBSan parity & witness harnesses
+- `scripts/verify_all.py`, `scripts/trust_audit.py`, `scripts/run_cve_reintro.py`: Deterministic verification, Dual-TCB, and TempDir CVE-reintro

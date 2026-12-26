@@ -1,0 +1,33 @@
+{
+  "schema_version": "nghttp2-citation-audit-summary-v1",
+  "manuscript": "docs/REPORT.md",
+  "tool": "scientific-literature:citation-checker + citations_viewer_mcp::load_audit",
+  "ok": true,
+  "total_references": 9,
+  "correct_references": 9,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fulltext_pdfs_matched": 5,
+  "claim_entailment": {
+    "total_claims": 22,
+    "supported": 15,
+    "unconfirmed_terminology_gap": 1,
+    "no_fulltext": 6,
+    "unsupported": 0,
+    "contradicted": 0,
+    "note": "All 9 bibliography references verified CORRECT (0 discrepancies). 15/16 claims with matched PDFs are SUPPORTED; 1 claim on ref-7 ('Lean 4 supports modules') was marked unconfirmed against de Moura & Ullrich (2021) which uses package/import terminology; 0 claims unsupported or contradicted."
+  },
+  "references": [
+    {"id": "ref-1", "citation": "RFC 9113 (HTTP/2)", "doi": "10.17487/rfc9113", "status": "CORRECT", "fulltext_matched": true},
+    {"id": "ref-2", "citation": "RFC 7541 (HPACK)", "doi": "10.17487/rfc7541", "status": "CORRECT", "fulltext_matched": false},
+    {"id": "ref-3", "citation": "RFC 9110 (HTTP Semantics)", "doi": "10.17487/rfc9110", "status": "CORRECT", "fulltext_matched": true},
+    {"id": "ref-4", "citation": "RFC 9112 (HTTP/1.1)", "doi": "10.17487/rfc9112", "status": "CORRECT", "fulltext_matched": true},
+    {"id": "ref-5", "citation": "RFC 7838 (ALTSVC)", "doi": "10.17487/rfc7838", "status": "CORRECT", "fulltext_matched": false},
+    {"id": "ref-6", "citation": "RFC 9218 (Extensible Priorities)", "doi": "10.17487/rfc9218", "status": "CORRECT", "fulltext_matched": true},
+    {"id": "ref-7", "citation": "de Moura & Ullrich (2021), Lean 4 (CADE-28)", "doi": "10.1007/978-3-030-79876-5_37", "status": "CORRECT", "fulltext_matched": true},
+    {"id": "ref-8", "citation": "Serebryany et al. (2012), AddressSanitizer (USENIX ATC)", "doi": null, "status": "CORRECT", "fulltext_matched": false},
+    {"id": "ref-9", "citation": "de Moura & Bjorner (2008), Z3 (TACAS)", "doi": "10.1007/978-3-540-78800-3_24", "status": "CORRECT", "fulltext_matched": false}
+  ]
+}

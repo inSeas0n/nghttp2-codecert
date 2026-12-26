@@ -1,0 +1,43 @@
+{
+  "schema_version": "nghttp2-verify-all-v1",
+  "repo": "nghttp2-codecert",
+  "ok": true,
+  "pins": {
+    "upstream_tag": "v1.72.0",
+    "upstream_commit": "f3ba7e87e1c7fa901030199c88bb519ce8f56151",
+    "upstream_files_pinned": 39,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "2.0.0",
+    "constellation_core_sha256": "70b26e3c3f774b0b06b71ea53a3c6af8cd9599fa52db77fc4a46f228d2df3044",
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "audited_project_theorems": 73,
+    "zero_axiom_theorems": 60,
+    "propext_only_theorems": 13,
+    "challenge_examples": 15,
+    "challenge_axiom_pins": 73,
+    "comparator_hash": "10f1f8291229d2ba2768b5bede93385c148b69c55b45061edfa6b77c87c43b7b",
+    "golden_vectors_sha256": "d8c3c9942f9061385cc20b0a0ae0e0fee9edc829892772d8c81c362d4d1c3ad8",
+    "neg_controls_total": 8,
+    "neg_controls_refuted": 8
+  },
+  "receipts_and_tcb": {
+    "c11_parity_matched": "160/160",
+    "c11_pearson_r": 1.0,
+    "cve_reintro_caught": "8/8",
+    "live_audit_status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+    "tier1_spec_loc": 34,
+    "project_owned_loc": 5583,
+    "tier1_pct_project_owned": 0.609,
+    "full_repo_loc": 11309,
+    "trust_self_tests_passed": "8/8",
+    "hf_rows": 8,
+    "harbor_seeds": 4,
+    "hygiene_clean": true,
+    "sha256sums_checked": 125,
+    "sha256sums_ok": true
+  },
+  "failures": []
+}

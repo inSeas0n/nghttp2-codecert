@@ -1,0 +1,40 @@
+{
+  "title": "Nghttp2CodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for nghttp2/nghttp2 (v1.72.0)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>nghttp2/nghttp2</code> pinned read-only at tag <code>v1.72.0</code> (commit <code>f3ba7e87e1c7fa901030199c88bb519ce8f56151</code>, 2026-12-21, MIT License). Consuming seven pillars of verbatim vendored <code>ConstellationCore v2.0.0</code> (<code>WireJson</code>, <code>ByteSec</code>, <code>Protocol</code>, <code>CertComb</code>, <code>PairwiseWitness</code>, <code>MemLayout</code>, <code>BugCert</code>; <code>PIN_VERIFIED</code>, 0 duplicates), <code>Nghttp2CodeCert</code> formalizes six already-patched HTTP/2 and proxy advisories (<code>H01</code>–<code>H06</code>: CVE-2026-27135, CVE-2026-58055, CVE-2024-28182, CVE-2023-44487, CVE-2023-35945, CVE-2020-11080) and two RFC 9113 regression mutants (<code>M01</code>–<code>M02</code>).</p><p>Across 41 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (40 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 131/131 Lake jobs), the campaign establishes <strong>73</strong> audited project-owned public theorems (<strong>60</strong> zero-axiom <code>[]</code>, <strong>13</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>438</strong> vendored canon theorems (<strong>511</strong> public total), <strong>15</strong> anonymous headline examples with <strong>73</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels, <strong>8/8</strong> lowercase negative controls, <strong>160/160</strong> live WSL2 clang-18 C11 ASan+UBSan parity vectors (<code>r = 1.0</code>, 0 sanitizer errors, 0 <code>.c</code> TU includes), <strong>8/8</strong> isolated TempDir CVE-reintro catches (<code>live_repo_unchanged = true</code>), and an Anti-Goodhart Tier-1 Dual-TCB of <strong>0.6090%</strong> (34 / 5,583 project LOC; 11,309 full-repo LOC). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); unaffiliated with nghttp2 authors, IETF, Google LLC, Alphabet Inc., or Springer Nature.</p>",
+  "keywords": [
+    "nghttp2",
+    "HTTP/2",
+    "RFC 9113",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com/systems",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25642332",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

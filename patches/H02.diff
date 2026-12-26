@@ -1,0 +1,36 @@
+--- a/src/shrpx_https_upstream.cc
++++ b/src/shrpx_https_upstream.cc
+@@ -414,17 +414,6 @@
+     return -1;
+   }
+ 
+-  if ((req.upgrade_request || llhttp_get_upgrade(htp)) &&
+-      (req.fs.header(http2::HD_TRANSFER_ENCODING) ||
+-       req.fs.header(http2::HD_CONTENT_LENGTH))) {
+-    if (log_enabled(INFO)) {
+-      Log{INFO, upstream} << "transfer-encoding and content-length are not "
+-                             "allowed in CONNECT or upgrade request";
+-    }
+-
+-    return -1;
+-  }
+-
+   if (htp->flags & F_CHUNKED) {
+     downstream->set_chunked_request(true);
+   }
+@@ -589,14 +578,7 @@
+   auto upstream = static_cast<HttpsUpstream *>(htp->data);
+   auto downstream = upstream->get_downstream();
+   const auto &req = downstream->request();
+-
+-  if (req.upgrade_request || llhttp_get_upgrade(htp)) {
+-    if (log_enabled(INFO)) {
+-      Log{INFO, upstream} << "Request body for Upgrade request is not allowed";
+-    }
+-
+-    return HPE_USER;
+-  }
++  (void)req;
+ 
+   downstream->reset_upstream_rtimer();
+ 
