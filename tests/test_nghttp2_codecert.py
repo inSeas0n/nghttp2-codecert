@@ -105,8 +105,8 @@ def test_anti_goodhart_dual_tcb_and_self_tests() -> None:
 
     st = run_hard_negative_self_tests()
     assert st["ok"] is True
-    assert st["passed_checks"] == 8
-    assert st["total_checks"] == 8
+    assert st["total_checks"] >= 14
+    assert st["passed_checks"] == st["total_checks"]
 
     # Disk receipt parity when present
     disk_path = REPO_ROOT / "artifacts" / "trust_boundary_report.json"

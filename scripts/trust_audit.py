@@ -16,13 +16,12 @@ Enforces:
 from __future__ import annotations
 
 import argparse
-import io
+import ast
 import json
 import re
 import subprocess
 import sys
 import tempfile
-import tokenize
 from pathlib import Path
 from typing import Any
 
@@ -49,9 +48,33 @@ EXCLUDED_DIRS = {
 }
 LEAN_HOLE_RE = re.compile(r"\b(sorry|sorryAx|admit|native_decide)\b")
 LEAN_CHAR_LIT_RE = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[^\n])|[^'\\\n])'")
+LEAN_RAW_STR_START_RE = re.compile(r'r(#+)"')
+LEAN_NAME_LIT_RE = re.compile(r"``?[A-Za-z_][A-Za-z0-9_'.]*")
 C_DANGEROUS_RE = re.compile(r"\b(system|popen|execve|execl|execlp|execvp)\s*\(")
-PY_FORBIDDEN_CALLS = {"eval", "exec", "__import__"}
+PY_FORBIDDEN_MODULES = {"importlib", "pickle", "_pickle", "cPickle", "marshal", "ctypes"}
+PY_FORBIDDEN_CALLS = {"eval", "exec", "compile", "__import__"}
+PY_FORBIDDEN_OS_ATTRS = {
+    "system",
+    "popen",
+    "execl",
+    "execle",
+    "execlp",
+    "execlpe",
+    "execv",
+    "execve",
+    "execvp",
+    "execvpe",
+    "spawnl",
+    "spawnle",
+    "spawnlp",
+    "spawnlpe",
+    "spawnv",
+    "spawnve",
+    "spawnvp",
+    "spawnvpe",
+}
 PY_FORBIDDEN_ATTRS = {("os", "system"), ("os", "popen"), ("pickle", "loads")}
+PY_FORBIDDEN_GETATTR_NAMES = PY_FORBIDDEN_CALLS | PY_FORBIDDEN_OS_ATTRS | {"loads", "load"}
 
 
 def _is_lean_ident_char(ch: str) -> bool:
@@ -112,11 +135,91 @@ def strip_lean_comments(src: str) -> str:
 
 
 def strip_lean_literals_for_scan(code: str) -> str:
-    """Mask Lean double-quoted strings and single-line char literals without matching primed idents."""
+    """Mask Lean literals while preserving executable `s!"{...}"`/`m!"{...}"` interpolations."""
     out: list[str] = []
     i, n = 0, len(code)
     while i < n:
         ch = code[i]
+        if ch == "r" and (i == 0 or not _is_lean_ident_char(code[i - 1])):
+            rm = LEAN_RAW_STR_START_RE.match(code, i)
+            if rm is not None:
+                close_seq = '"' + ("#" * len(rm.group(1)))
+                out.append(" " * len(rm.group(0)))
+                i = rm.end()
+                while i < n:
+                    if code.startswith(close_seq, i):
+                        out.append(" " * len(close_seq))
+                        i += len(close_seq)
+                        break
+                    out.append("\n" if code[i] == "\n" else " ")
+                    i += 1
+                continue
+        if (
+            ch in ("s", "m")
+            and (i == 0 or not _is_lean_ident_char(code[i - 1]))
+            and code.startswith('!"', i + 1)
+        ):
+            out.append("   ")
+            i += 3
+            brace_depth = 0
+            in_inner_str = False
+            while i < n:
+                c = code[i]
+                if brace_depth > 0:
+                    if in_inner_str:
+                        if c == "\\" and i + 1 < n:
+                            out.append("  ")
+                            i += 2
+                            continue
+                        if c == '"':
+                            in_inner_str = False
+                        out.append("\n" if c == "\n" else " ")
+                        i += 1
+                        continue
+                    if c == '"':
+                        in_inner_str = True
+                        out.append(" ")
+                        i += 1
+                        continue
+                    if c == "{":
+                        brace_depth += 1
+                        out.append(c)
+                        i += 1
+                        continue
+                    if c == "}":
+                        brace_depth -= 1
+                        out.append(c)
+                        i += 1
+                        continue
+                    out.append(c)
+                    i += 1
+                    continue
+                if c == "\\" and i + 1 < n:
+                    out.append("  ")
+                    i += 2
+                    continue
+                if c == '"':
+                    out.append(" ")
+                    i += 1
+                    break
+                if c == "{" and i + 1 < n and code[i + 1] == "{":
+                    out.append("  ")
+                    i += 2
+                    continue
+                if c == "{":
+                    brace_depth = 1
+                    out.append(" ")
+                    i += 1
+                    continue
+                out.append("\n" if c == "\n" else " ")
+                i += 1
+            continue
+        if ch == "`" and not code.startswith("`(", i):
+            nm = LEAN_NAME_LIT_RE.match(code, i)
+            if nm is not None:
+                out.append(" " * len(nm.group(0)))
+                i = nm.end()
+                continue
         if ch == '"':
             out.append('"')
             i += 1
@@ -237,27 +340,73 @@ def scan_c_dangerous_calls(src: str) -> list[str]:
 
 
 def scan_python_forbidden_calls(src: str) -> list[str]:
-    """Zero-exemption Python tokenize scanner ignoring COMMENT/STRING tokens."""
+    """Zero-exemption Python `ast.parse`/`ast.walk` forbidden-call & import scanner."""
     found: set[str] = set()
-    toks: list[tokenize.TokenInfo] = []
-    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
-        if tok.type in (
-            tokenize.COMMENT,
-            tokenize.STRING,
-            tokenize.NL,
-            tokenize.NEWLINE,
-            tokenize.INDENT,
-            tokenize.DEDENT,
-        ):
-            continue
-        toks.append(tok)
-    for idx, tok in enumerate(toks):
-        if tok.type == tokenize.NAME and idx + 1 < len(toks) and toks[idx + 1].string == "(":
-            prev_dot = idx >= 1 and toks[idx - 1].string == "."
-            if not prev_dot and tok.string in PY_FORBIDDEN_CALLS:
-                found.add(tok.string)
-            elif prev_dot and idx >= 2 and (toks[idx - 2].string, tok.string) in PY_FORBIDDEN_ATTRS:
-                found.add(f"{toks[idx - 2].string}.{tok.string}")
+    try:
+        tree = ast.parse(src)
+    except SyntaxError as exc:
+        return [f"syntax_error:{exc.lineno or 0}"]
+
+    mod_aliases: dict[str, str] = {}
+    sym_aliases: dict[str, tuple[str, str]] = {}
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root_mod = alias.name.split(".")[0]
+                bound = alias.asname or root_mod
+                mod_aliases[bound] = root_mod
+                if root_mod in PY_FORBIDDEN_MODULES:
+                    found.add(root_mod)
+        elif isinstance(node, ast.ImportFrom):
+            root_mod = (node.module or "").split(".")[0]
+            if root_mod in PY_FORBIDDEN_MODULES:
+                found.add(root_mod)
+            for alias in node.names:
+                bound = alias.asname or alias.name
+                sym_aliases[bound] = (root_mod, alias.name)
+                if root_mod == "os" and alias.name in PY_FORBIDDEN_OS_ATTRS:
+                    found.add(f"os.{alias.name}")
+                elif root_mod == "builtins" and alias.name in PY_FORBIDDEN_CALLS:
+                    found.add(alias.name)
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            if node.id in PY_FORBIDDEN_CALLS:
+                found.add(node.id)
+            elif node.id in sym_aliases:
+                rmod, sym = sym_aliases[node.id]
+                if rmod == "os" and sym in PY_FORBIDDEN_OS_ATTRS:
+                    found.add(f"os.{sym}")
+                elif rmod == "builtins" and sym in PY_FORBIDDEN_CALLS:
+                    found.add(sym)
+        elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            resolved_mod = mod_aliases.get(node.value.id, node.value.id)
+            if resolved_mod == "os" and node.attr in PY_FORBIDDEN_OS_ATTRS:
+                found.add(f"os.{node.attr}")
+            elif resolved_mod == "builtins" and node.attr in PY_FORBIDDEN_CALLS:
+                found.add(node.attr)
+            elif resolved_mod in PY_FORBIDDEN_MODULES:
+                found.add(f"{resolved_mod}.{node.attr}")
+        elif isinstance(node, ast.Call):
+            fn = node.func
+            if isinstance(fn, ast.Name) and fn.id == "getattr":
+                if node.args and isinstance(node.args[0], ast.Name):
+                    target_mod = mod_aliases.get(node.args[0].id, node.args[0].id)
+                    if target_mod in ({"builtins", "os"} | PY_FORBIDDEN_MODULES):
+                        found.add(f"getattr:{target_mod}")
+                if (
+                    len(node.args) >= 2
+                    and isinstance(node.args[1], ast.Constant)
+                    and isinstance(node.args[1].value, str)
+                    and node.args[1].value in PY_FORBIDDEN_GETATTR_NAMES
+                ):
+                    found.add(f"getattr:{node.args[1].value}")
+            for kw in node.keywords:
+                if kw.arg == "shell" and not (
+                    isinstance(kw.value, ast.Constant) and kw.value.value in (False, None)
+                ):
+                    found.add("subprocess.shell")
     return sorted(found)
 
 
@@ -443,6 +592,30 @@ def run_hard_negative_self_tests() -> dict[str, Any]:
         )
         proc = subprocess.run(["git", "apply", "--check", str(bad_patch)], cwd=str(tmp), capture_output=True, text=True)
         results["reject_corrupt_patch_apply"] = proc.returncode != 0
+
+    # 9. reject_lean_interpolated_s_sorry
+    results["reject_lean_interpolated_s_sorry"] = "sorry" in scan_lean_holes('def msg := s!"v={sorry}"\n')
+
+    # 10. reject_lean_interpolated_m_sorry
+    results["reject_lean_interpolated_m_sorry"] = "sorry" in scan_lean_holes('def msg := m!"v={sorry}"\n')
+
+    # 11. accept_benign_lean_backtick_name_literal
+    results["accept_benign_lean_backtick_name_literal"] = "sorryAx" not in scan_lean_holes("def ax := ``sorryAx\n")
+
+    # 12. reject_python_ast_aliased_os_system
+    results["reject_python_ast_aliased_os_system"] = "os.system" in scan_python_forbidden_calls(
+        "import os as o\no.system('id')\n"
+    )
+
+    # 13. reject_python_ast_variable_shell_kwarg
+    results["reject_python_ast_variable_shell_kwarg"] = "subprocess.shell" in scan_python_forbidden_calls(
+        "import subprocess\nflag = True\nsubprocess.run(['echo'], shell=flag)\n"
+    )
+
+    # 14. reject_python_ast_getattr_builtins_eval
+    results["reject_python_ast_getattr_builtins_eval"] = any(
+        h.startswith("getattr:") for h in scan_python_forbidden_calls("import builtins as b\ngetattr(b, 'eval')('1')\n")
+    )
 
     return {
         "ok": all(results.values()),

@@ -8,15 +8,15 @@
     "stratum1_transitive_closure_loc": 34,
     "stratum2_tier2_models_loc": 427,
     "stratum3_disjoint_proofs_loc": 1808,
-    "stratum4_safe_host_code_loc": 3314,
-    "project_owned_total_loc": 5583,
-    "tier1_pct_project_owned": 0.609,
+    "stratum4_safe_host_code_loc": 3472,
+    "project_owned_total_loc": 5741,
+    "tier1_pct_project_owned": 0.5922,
     "partition_sum_exact": true
   },
   "five_strata_repo_sum": {
     "stratum5_vendored_canon_loc": 5726,
-    "five_strata_total_loc": 11309,
-    "tier1_pct_five_strata": 0.3006
+    "five_strata_total_loc": 11467,
+    "tier1_pct_five_strata": 0.2965
   },
   "security_scans": {
     "lean_holes_found": {},
@@ -224,7 +224,7 @@
       },
       {
         "path": "scripts/trust_audit.py",
-        "loc": 442
+        "loc": 600
       },
       {
         "path": "scripts/verify_all.py",
@@ -244,8 +244,8 @@
   },
   "self_test": {
     "ok": true,
-    "total_checks": 8,
-    "passed_checks": 8,
+    "total_checks": 14,
+    "passed_checks": 14,
     "checks": {
       "anti_goodhart_vendor_excluded": true,
       "reject_c_comment_string_literal_mask": true,
@@ -254,7 +254,13 @@
       "reject_lean_hole_after_string_literal": true,
       "reject_python_eval_after_string_literal": true,
       "reject_silent_pass_mirage": true,
-      "reject_corrupt_patch_apply": true
+      "reject_corrupt_patch_apply": true,
+      "reject_lean_interpolated_s_sorry": true,
+      "reject_lean_interpolated_m_sorry": true,
+      "accept_benign_lean_backtick_name_literal": true,
+      "reject_python_ast_aliased_os_system": true,
+      "reject_python_ast_variable_shell_kwarg": true,
+      "reject_python_ast_getattr_builtins_eval": true
     }
   }
 }
