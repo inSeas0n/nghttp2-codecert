@@ -3,6 +3,14 @@ message: "If you use Nghttp2CodeCert or its BugInjection disproof and C11 ASan+U
 title: "Nghttp2CodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for nghttp2/nghttp2 (v1.72.0)"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25647830"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25647830"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25647829"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"

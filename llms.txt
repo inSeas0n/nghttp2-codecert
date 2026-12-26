@@ -1,4 +1,5 @@
 # Nghttp2CodeCert — Pure-Init Lean 4.37.0 & C11 ASan/UBSan Verification of nghttp2/nghttp2 (v1.72.0)
+> DOI: 10.5281/zenodo.25647830
 > Real-code formal verification and 8/8 BugInjection campaign (6 historical CVEs H01-H06 + 2 RFC 9113 mutants M01-M02) targeting nghttp2/nghttp2@v1.72.0 (f3ba7e87e1c7fa901030199c88bb519ce8f56151, 2026-12-21, MIT License), consuming 7 pillars of verbatim ConstellationCore v2.0.0.
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent personal research; unaffiliated.
 
